@@ -6,16 +6,19 @@
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <meta name="description" content="<%= htmlWebpackPlugin.options.metaDesc %>" />
 
-
-
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/mdbassit/Coloris@latest/dist/coloris.min.css"/>
-<script src="https://cdn.jsdelivr.net/gh/mdbassit/Coloris@latest/dist/coloris.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/mdbassit/Coloris@latest/dist/coloris.min.js"></script>
 </head>
+<!--
+  One example of every kind of settings control, in the studio's look. Copy the row you need.
+  Every element here gets its look from css/evmuxUiStyles.css: leave nothing unstyled.
+  settings.js puts the studio's theme, light or dark, on <body>.
+-->
 <body class="light scroll_bar_style">
 
+    <h4 class="app_settings_title">Content</h4>
 
-    <h4 class="app_settings_title">Text Settings</h4>
-
+    <!-- A text input, with a help tooltip next to its label -->
     <div class="app_settings_item">
       <div class="app_settings_item_head">
         <div class="question_mark">
@@ -23,33 +26,119 @@
             <path d="M7.5,15A7.5,7.5,0,1,1,15,7.5,7.5,7.5,0,0,1,7.5,15Zm0-14A6.5,6.5,0,1,0,14,7.5,6.51,6.51,0,0,0,7.5,1Z"/>
             <path d="M6.78,8.75V8.59A2,2,0,0,1,8,6.8c.68-.42.94-.8.94-1.4A1.29,1.29,0,0,0,7.46,4.12,1.42,1.42,0,0,0,6,5.22c-.1.36-.23.47-.49.47A.43.43,0,0,1,5,5.21a1.47,1.47,0,0,1,.15-.68A2.36,2.36,0,0,1,7.5,3.21,2.24,2.24,0,0,1,10,5.35a2.23,2.23,0,0,1-1.22,2c-.74.44-1,.77-1,1.39,0,.37-.14.62-.5.62S6.78,9.09,6.78,8.75Zm-.15,2.37a.67.67,0,1,1,.66.67A.66.66,0,0,1,6.63,11.12Z"/>
           </svg>
-          <div class="tool_tip bottom">The information contained within the QR code</div>
+          <div class="tool_tip bottom">The big text in the middle of the widget</div>
         </div>
         <p class="app_settings_item_title">Title:</p>
       </div>
       <div class="app_settings_item_body">
-        <input type="text" id="myTextToDetect" class="app_settings_item_text_input">
+        <input type="text" id="title" class="app_settings_item_text_input">
       </div>
     </div>
 
-
-    <h4 class="app_settings_title">Colors</h4>
-
+    <!-- A checkbox -->
     <div class="app_settings_item">
+      <label for="showTitle" class="checkbox_item">
+        <input id="showTitle" type="checkbox" hidden>
+        <div class="checkbox_box">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10.24 7.86">
+            <path d="M10,.27a.92.92,0,0,0-1.3,0L3.3,5.64,1.57,3.91a.92.92,0,0,0-1.3,1.3L2.64,7.59A.94.94,0,0,0,4,7.59l6-6A.92.92,0,0,0,10,.27Z"/>
+          </svg>
+        </div>
+        Show the title
+      </label>
+    </div>
+
+    <!-- A textarea. "stacked" puts the label above a control that needs the full width -->
+    <div class="app_settings_item stacked">
       <div class="app_settings_item_head">
-        <p class="app_settings_item_title">Background color:</p>
+        <p class="app_settings_item_title">Message:</p>
       </div>
       <div class="app_settings_item_body">
-        <input type="text" id="backgroundColorSelector" class="app_settings_item_text_input" data-coloris>
+        <textarea id="message" class="app_settings_item_text_input app_settings_item_textarea scroll_bar_style" maxlength="200"></textarea>
+      </div>
+    </div>
+
+    <!-- A value the host picks in one of the studio's own pickers, here a date, and the button that changes it -->
+    <div class="app_settings_item">
+      <div class="app_settings_item_head">
+        <p class="app_settings_item_title">Ends at:</p>
+      </div>
+      <div class="app_settings_item_body with_button">
+        <span id="endsAtValue" class="app_settings_item_value"></span>
+        <button type="button" id="endsAtButton" class="btn secondary small">Change</button>
+      </div>
+    </div>
+
+    <!-- The same pattern for a file from the studio's media gallery -->
+    <div class="app_settings_item">
+      <div class="app_settings_item_head">
+        <p class="app_settings_item_title">Logo:</p>
+      </div>
+      <div class="app_settings_item_body with_button">
+        <span id="logoValue" class="app_settings_item_value"></span>
+        <button type="button" id="logoButton" class="btn secondary small">Choose</button>
+      </div>
+    </div>
+
+    <h4 class="app_settings_title">Look</h4>
+
+    <!-- Colors. data-coloris opens the color picker; data-setting names the setting it writes -->
+    <div class="app_settings_item">
+      <div class="app_settings_item_head">
+        <p class="app_settings_item_title">Background:</p>
+      </div>
+      <div class="app_settings_item_body">
+        <input type="text" id="backgroundColor" data-setting="backgroundColor" class="app_settings_item_text_input" data-coloris>
       </div>
     </div>
 
     <div class="app_settings_item">
       <div class="app_settings_item_head">
-        <p class="app_settings_item_title">Cube colors:</p>
+        <p class="app_settings_item_title">Shapes:</p>
       </div>
       <div class="app_settings_item_body">
-        <input type="text" id="cubeColorSelector" class="app_settings_item_text_input" data-coloris>
+        <input type="text" id="cubeColor" data-setting="cubeColor" class="app_settings_item_text_input" data-coloris>
+      </div>
+    </div>
+
+    <!-- A select -->
+    <div class="app_settings_item">
+      <div class="app_settings_item_head">
+        <p class="app_settings_item_title">Shape:</p>
+      </div>
+      <div class="app_settings_item_body">
+        <select id="shape" class="app_settings_item_select">
+          <option value="square">Squares</option>
+          <option value="circle">Circles</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- A slider with its value next to it -->
+    <div class="app_settings_item">
+      <div class="app_settings_item_head">
+        <p class="app_settings_item_title">Speed:</p>
+      </div>
+      <div class="range_box app_settings_item_body">
+        <input type="range" id="speed" min="10" max="200" step="10">
+        <div class="rail">
+          <div class="rail_bg">
+            <div class="filled" id="speedFilled"></div>
+          </div>
+          <div class="dragger" id="speedDragger"></div>
+        </div>
+      </div>
+      <span class="range_box_val">
+        <input type="text" id="speedValue" readonly>
+      </span>
+    </div>
+
+    <h4 class="app_settings_title">More</h4>
+
+    <!-- Buttons: "primary" for the main action, "secondary" for the rest -->
+    <div class="app_settings_item">
+      <div class="app_settings_item_body with_button">
+        <button type="button" id="resetButton" class="btn secondary">Reset to defaults</button>
       </div>
     </div>
 

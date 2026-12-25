@@ -131,6 +131,60 @@ body.dark {background-color: #2f353f;}
 /*}*/
 /* TEXT FIELD */
 
+/* TEXTAREA: a text field that grows downwards */
+.app_settings_item_textarea {
+    height: auto;
+    min-height: 64px;
+    max-height: 114px;
+    padding: 8px 10px;
+    line-height: 18px;
+    resize: vertical;
+    overflow-y: auto;
+    font-family: inherit;
+}
+/* TEXTAREA */
+
+/* STACKED ROW: the label above a control that needs the full width */
+.app_settings_item.stacked {
+    flex-direction: column;
+    align-items: stretch;
+    padding-top: 8px;
+    padding-bottom: 4px;
+}
+.app_settings_item.stacked .app_settings_item_head {
+    flex: 0 0 auto;
+    margin-bottom: 6px;
+}
+/* STACKED ROW */
+
+/* VALUE WITH A BUTTON: a value the host picks elsewhere (a date, a file) and the button that changes it */
+.app_settings_item_body.with_button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    overflow: visible;
+}
+.app_settings_item_value {
+    flex: 1;
+    min-width: 0;
+    font-weight: 500;
+    font-size: 13px;
+    line-height: 16px;
+    word-break: break-word;
+}
+.light .app_settings_item_value {color: #676778;}
+.dark .app_settings_item_value {color: #fff;}
+.app_settings_item_value.empty {opacity: .6;}
+/* :not(.btn_icon) so that it outweighs the width every text button gets further down */
+.btn.small:not(.btn_icon) {
+    flex-shrink: 0;
+    height: 32px;
+    min-width: 0;
+    padding: 0 12px;
+    font-size: 13px;
+}
+/* VALUE WITH A BUTTON */
+
 /* SELECTBOX */
 .app_settings_item_select {
     cursor: pointer;
