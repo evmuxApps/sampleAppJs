@@ -728,9 +728,11 @@ body.dark {background-color: #2f353f;}
     background-color: #2f353f;
     color: #fff;
 }
-.range_box_val input[type="number"],
-.range_box_val input[type="text"] {
+/* any input in the value box, whatever its type: a production build strips type="text" from the page as the default it is, and a rule that asked for it left the field with the browser's own look */
+.range_box_val input {
     display: block;
+    min-width: 0;
+    font-family: inherit;
     height: 100%;
     width: 100%;
     outline: none;
@@ -741,33 +743,25 @@ body.dark {background-color: #2f353f;}
     border: none;
     border-radius: 10px;
 }
-.light .range_box_val input[type="number"],
-.light .range_box_val input[type="text"] {
+.light .range_box_val input {
     background-color: #e6e6ed;
     color: #676778;
 }
-.dark .range_box_val input[type="number"],
-.dark .range_box_val input[type="text"] {
+.dark .range_box_val input {
     box-shadow: 0 0 0 1px #383e4c;
     background-color: #2f353f;
     color: #fff;
 }
 
-.light .range_box_val input[type="number"]:active,
-.light .range_box_val input[type="number"]:focus,
-.light .range_box_val input[type="number"]:active:focus,
-.light .range_box_val input[type="text"]:active,
-.light .range_box_val input[type="text"]:focus,
-.light .range_box_val input[type="text"]:active:focus {
+.light .range_box_val input:active,
+.light .range_box_val input:focus,
+.light .range_box_val input:active:focus {
     background-color: #bfbfcc;
     color: #676778;
 }
-.dark .range_box_val input[type="number"]:active,
-.dark .range_box_val input[type="number"]:focus,
-.dark .range_box_val input[type="number"]:active:focus,
-.dark .range_box_val input[type="text"]:active,
-.dark .range_box_val input[type="text"]:focus,
-.dark .range_box_val input[type="text"]:active:focus {
+.dark .range_box_val input:active,
+.dark .range_box_val input:focus,
+.dark .range_box_val input:active:focus {
     background-color: #383e4c;
     color: #fff;
 }

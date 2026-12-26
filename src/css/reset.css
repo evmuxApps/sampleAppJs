@@ -36,7 +36,8 @@ body * {
 a, li, button {
     -webkit-tap-highlight-color: transparent;
 }
-input[type=text], input[type=submit], textarea{
+/* input:not([type]) is a text field too: a production build strips type="text" as the default it is */
+input:not([type]), input[type=text], input[type=submit], textarea{
     -webkit-appearance: none;
 }
 
